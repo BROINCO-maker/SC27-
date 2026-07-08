@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP Dagoda (H760) — 設備知識測驗 60題</title>
+<style>
+  :root {
+    --bg:#f8f7f4; --bg2:#ffffff; --bg3:#f0efe9;
+    --text:#1a1a18; --text2:#5a5a56; --text3:#9a9a94;
+    --border:rgba(0,0,0,0.1); --border2:rgba(0,0,0,0.18);
+    --blue:#185FA5; --blue-bg:#E6F1FB; --blue-text:#0C447C;
+    --teal:#0F6E56; --teal-bg:#E1F5EE; --teal-text:#085041;
+    --coral:#993C1D; --coral-bg:#FAECE7; --coral-text:#712B13;
+    --red-bg:#FCEBEB; --red-text:#791F1F; --red-border:#E24B4A;
+    --amber-bg:#FAEEDA; --amber-text:#633806; --amber-border:#EF9F27;
+    --green-bg:#EAF3DE; --green-text:#27500A; --green-border:#639922;
+    --radius:8px; --radius-lg:12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1a1a18; --bg2:#222220; --bg3:#2a2a28;
+      --text:#e8e7e2; --text2:#a0a09a; --text3:#606060;
+      --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.18);
+      --blue-bg:#0c2a4a; --blue-text:#85B7EB;
+      --teal-bg:#0a3028; --teal-text:#5DCAA5;
+      --coral-bg:#3a1a0e; --coral-text:#F0997B;
+      --red-bg:#2a1010; --red-text:#F09595; --red-border:#A32D2D;
+      --amber-bg:#2a1e08; --amber-text:#FAC775; --amber-border:#BA7517;
+      --green-bg:#1a2a0a; --green-text:#97C459; --green-border:#3B6D11;
+    }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh; }
+
+  .site-header { background:var(--bg2); border-bottom:1px solid var(--border); padding:0 2rem; position:sticky; top:0; z-index:100; }
+  .header-inner { max-width:900px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; min-height:60px; gap:1rem; flex-wrap:wrap; padding:8px 0; }
+  .header-title { display:flex; align-items:center; gap:10px; }
+  .header-badge { background:var(--blue-bg); color:var(--blue-text); font-size:11px; font-weight:600; padding:4px 9px; border-radius:5px; letter-spacing:.04em; }
+  .header-name { font-size:15px; font-weight:600; color:var(--text); }
+  .header-sub { font-size:12px; color:var(--text3); }
+
+  .score-area { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .score-pill { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .score-pill.correct { background:var(--green-bg); color:var(--green-text); border:1px solid var(--green-border); }
+  .score-pill.wrong   { background:var(--red-bg);   color:var(--red-text);   border:1px solid var(--red-border); }
+  .score-pill.remain  { background:var(--bg3);       color:var(--text2);      border:1px solid var(--border2); }
+  .score-divider { color:var(--text3); font-size:14px; }
+  .btn-reset { font-size:12px; padding:5px 14px; border:1px solid var(--border2); border-radius:var(--radius); background:transparent; color:var(--text2); cursor:pointer; transition:background .15s; }
+  .btn-reset:hover { background:var(--bg3); }
+
+  .tabs-wrap { background:var(--bg2); border-bottom:1px solid var(--border); padding:0 2rem; overflow-x:auto; }
+  .tabs-inner { max-width:900px; margin:0 auto; display:flex; }
+  .tab-btn { padding:14px 20px; font-size:13px; font-weight:500; color:var(--text2); background:transparent; border:none; border-bottom:2px solid transparent; cursor:pointer; transition:color .15s,border-color .15s; white-space:nowrap; display:flex; align-items:center; gap:6px; }
+  .tab-btn:hover { color:var(--text); }
+  .tab-btn.me.active  { color:var(--blue);   border-bottom-color:var(--blue); }
+  .tab-btn.gen.active { color:var(--teal);   border-bottom-color:var(--teal); }
+  .tab-btn.prop.active{ color:var(--coral);  border-bottom-color:var(--coral); }
+  .tab-count { font-size:11px; font-weight:600; padding:2px 6px; border-radius:10px; }
+  .me   .tab-count { background:var(--blue-bg);  color:var(--blue-text); }
+  .gen  .tab-count { background:var(--teal-bg);  color:var(--teal-text); }
+  .prop .tab-count { background:var(--coral-bg); color:var(--coral-text); }
+
+  .main { max-width:900px; margin:0 auto; padding:2rem; }
+  .section { display:none; }
+  .section.active { display:block; }
+
+  .progress-wrap { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; margin-bottom:1.5rem; display:flex; align-items:center; gap:14px; }
+  .progress-bar-outer { flex:1; height:6px; background:var(--bg3); border-radius:3px; overflow:hidden; }
+  .progress-bar-inner { height:100%; border-radius:3px; transition:width .3s ease; }
+  .me-bar   { background:var(--blue); }
+  .gen-bar  { background:var(--teal); }
+  .prop-bar { background:var(--coral); }
+  .progress-label { font-size:12px; color:var(--text2); white-space:nowrap; }
+
+  .q-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px 20px; margin-bottom:14px; transition:box-shadow .15s; }
+  .q-card:hover { box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .q-num { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--text3); margin-bottom:6px; }
+  .q-text { font-size:14px; font-weight:500; color:var(--text); margin-bottom:12px; line-height:1.55; }
+  .opt-row { display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+  .opt { display:flex; align-items:flex-start; gap:10px; padding:9px 14px; border:1px solid var(--border); border-radius:var(--radius); font-size:13px; color:var(--text2); cursor:pointer; transition:all .12s; background:var(--bg); line-height:1.45; }
+  .opt:hover { background:var(--bg3); border-color:var(--border2); color:var(--text); }
+  .opt.correct { background:var(--green-bg); border-color:var(--green-border); color:var(--green-text); cursor:default; font-weight:500; }
+  .opt.wrong   { background:var(--red-bg);   border-color:var(--red-border);   color:var(--red-text);   cursor:default; }
+  .opt.reveal  { background:var(--green-bg); border-color:var(--green-border); color:var(--green-text); cursor:default; }
+  .opt-key { font-weight:700; min-width:18px; flex-shrink:0; font-size:12px; margin-top:1px; }
+  .feedback { font-size:12.5px; padding:9px 13px; border-radius:var(--radius); margin-top:6px; line-height:1.6; }
+  .fb-ok  { background:var(--green-bg); color:var(--green-text); border-left:3px solid var(--green-border); }
+  .fb-bad { background:var(--red-bg);   color:var(--red-text);   border-left:3px solid var(--red-border); }
+  .fb-icon { font-weight:700; margin-right:4px; }
+
+  .result-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:300; display:flex; align-items:flex-start; justify-content:center; padding:2rem 1rem; overflow-y:auto; animation:fadeIn .2s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .result-modal { background:var(--bg2); border-radius:var(--radius-lg); max-width:660px; width:100%; box-shadow:0 12px 48px rgba(0,0,0,.25); overflow:hidden; }
+  .result-modal-header { padding:24px 24px 20px; }
+  .result-grade-row { display:flex; align-items:center; gap:16px; margin-bottom:10px; }
+  .result-grade-badge { width:68px; height:68px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; border:2px solid; flex-shrink:0; }
+  .result-title { font-size:20px; font-weight:700; color:var(--text); }
+  .result-msg   { font-size:13px; color:var(--text2); margin-top:4px; line-height:1.55; }
+  .result-stats { display:flex; gap:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .result-stat  { flex:1; text-align:center; padding:16px 8px; border-right:1px solid var(--border); }
+  .result-stat:last-child { border-right:none; }
+  .result-stat-num { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .result-stat-num.c { color:var(--green-text); }
+  .result-stat-num.w { color:var(--red-text); }
+  .result-stat-num.p { color:var(--blue); }
+  .result-stat-label { font-size:11px; color:var(--text3); margin-top:2px; }
+  .result-body { padding:20px 24px; max-height:400px; overflow-y:auto; }
+  .result-perfect { text-align:center; padding:20px 0; font-size:14px; color:var(--green-text); font-weight:500; }
+  .result-wrong-title { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--text3); margin-bottom:12px; }
+  .result-wrong-item { background:var(--bg3); border-radius:var(--radius); padding:12px 14px; margin-bottom:10px; border-left:3px solid var(--red-border); }
+  .result-wrong-tag { display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:10px; background:var(--red-bg); color:var(--red-text); border:1px solid var(--red-border); margin-bottom:6px; }
+  .result-wrong-q { font-size:13px; font-weight:500; color:var(--text); margin-bottom:8px; line-height:1.45; }
+  .result-wrong-row { font-size:12px; padding:4px 8px; border-radius:5px; margin-bottom:3px; }
+  .result-wrong-row.user    { background:var(--red-bg);   color:var(--red-text); }
+  .result-wrong-row.correct { background:var(--green-bg); color:var(--green-text); }
+  .result-wrong-exp { font-size:12px; color:var(--text2); margin-top:8px; padding-top:8px; border-top:1px solid var(--border); line-height:1.55; }
+  .result-footer { padding:16px 24px; display:flex; gap:10px; border-top:1px solid var(--border); }
+  .btn-primary   { flex:1; padding:10px; border-radius:var(--radius); border:none; background:var(--blue); color:#fff; font-size:14px; font-weight:600; cursor:pointer; transition:opacity .15s; }
+  .btn-primary:hover { opacity:.85; }
+  .btn-secondary { padding:10px 20px; border-radius:var(--radius); border:1px solid var(--border2); background:transparent; color:var(--text2); font-size:14px; cursor:pointer; transition:background .15s; }
+  .btn-secondary:hover { background:var(--bg3); }
+
+  .section-title { font-size:13px; font-weight:600; color:var(--text2); margin-bottom:1rem; display:flex; align-items:center; gap:8px; }
+  .section-title-bar { width:3px; height:16px; border-radius:2px; }
+  .me-title   .section-title-bar { background:var(--blue); }
+  .gen-title  .section-title-bar { background:var(--teal); }
+  .prop-title .section-title-bar { background:var(--coral); }
+
+  @media (max-width:600px) {
+    .main { padding:1rem; }
+    .header-inner { padding:6px 0; }
+    .tab-btn { padding:12px 14px; font-size:12px; }
+  }
+  @media print {
+    .site-header,.tabs-wrap { display:none; }
+    .section { display:block !important; }
+    .q-card { break-inside:avoid; }
+  }
+
+  /* ── Entry Screen ───────────────────────────────────────────────────── */
+  .entry-overlay { position:fixed; inset:0; background:var(--bg); z-index:500; display:flex; align-items:center; justify-content:center; padding:1.5rem 1rem; }
+  .entry-modal { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); max-width:460px; width:100%; box-shadow:0 8px 40px rgba(0,0,0,.14); overflow:hidden; }
+  .entry-header { background:var(--blue); padding:26px 28px 22px; color:#fff; }
+  .entry-badge-row { font-size:11px; font-weight:600; background:rgba(255,255,255,.2); padding:4px 10px; border-radius:5px; letter-spacing:.05em; display:inline-block; margin-bottom:12px; }
+  .entry-title { font-size:21px; font-weight:700; margin-bottom:5px; }
+  .entry-sub { font-size:12.5px; opacity:.82; }
+  .entry-body { padding:22px 28px 4px; }
+  .entry-desc { font-size:12.5px; color:var(--text2); margin-bottom:18px; line-height:1.65; padding:10px 14px; background:var(--bg3); border-radius:var(--radius); border-left:3px solid var(--blue); }
+  .form-group { margin-bottom:14px; }
+  .form-label { display:block; font-size:12px; font-weight:600; color:var(--text2); margin-bottom:5px; letter-spacing:.03em; }
+  .form-label span { color:var(--red-text); }
+  .form-input { width:100%; padding:9px 12px; border:1px solid var(--border2); border-radius:var(--radius); font-size:14px; background:var(--bg); color:var(--text); transition:border-color .15s,box-shadow .15s; font-family:inherit; }
+  .form-input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(24,95,165,.12); }
+  .form-input.err { border-color:var(--red-border); }
+  .form-err { font-size:11px; color:var(--red-text); margin-top:4px; display:none; }
+  .form-err.show { display:block; }
+  .entry-footer { padding:16px 28px 24px; }
+  .btn-start { width:100%; padding:12px; border-radius:var(--radius); border:none; background:var(--blue); color:#fff; font-size:15px; font-weight:600; cursor:pointer; transition:opacity .15s; }
+  .btn-start:hover { opacity:.88; }
+
+  /* ── User chip in header ─────────────────────────────────────────────── */
+  .user-chip { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text2); background:var(--bg3); border:1px solid var(--border); border-radius:20px; padding:4px 12px; white-space:nowrap; }
+  .user-chip strong { color:var(--text); font-size:13px; }
+
+  /* ── Records ─────────────────────────────────────────────────────────── */
+  .tab-btn.rec.active { color:#6E3DB5; border-bottom-color:#6E3DB5; }
+  .rec .tab-count { background:#EDE7F6; color:#4527A0; }
+  .rec-empty { text-align:center; padding:52px 0; color:var(--text3); font-size:14px; }
+  .rec-actions { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .rec-meta { font-size:12px; color:var(--text3); }
+  .btn-clear { font-size:12px; padding:5px 14px; border:1px solid var(--red-border); border-radius:var(--radius); background:transparent; color:var(--red-text); cursor:pointer; transition:background .15s; }
+  .btn-clear:hover { background:var(--red-bg); }
+  .rec-table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
+  .rec-table { width:100%; border-collapse:collapse; font-size:13px; min-width:780px; }
+  .rec-table th { text-align:center; padding:9px 10px; background:var(--bg3); font-weight:600; color:var(--text2); border-bottom:1px solid var(--border2); font-size:11px; letter-spacing:.03em; white-space:nowrap; }
+  .rec-table th:nth-child(3),.rec-table th:nth-child(4),.rec-table th:nth-child(5) { text-align:left; }
+  .rec-table td { padding:10px 10px; border-bottom:1px solid var(--border); color:var(--text); text-align:center; vertical-align:middle; }
+  .rec-table td:nth-child(3),.rec-table td:nth-child(4),.rec-table td:nth-child(5) { text-align:left; }
+  .rec-table tr:last-child td { border-bottom:none; }
+  .rec-table tr:hover td { background:var(--bg3); }
+  .grade-chip { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:7px; font-size:14px; font-weight:800; border:2px solid; }
+</style>
+</head>
+<body>
+
+<!-- ── Entry Screen ───────────────────────────────────────────────────── -->
+<div class="entry-overlay" id="entry-overlay">
+  <div class="entry-modal">
+    <div class="entry-header">
+      <div class="entry-badge-row">H760 · H770 · H793 / SC 27</div>
+      <div class="entry-title">設備知識測驗</div>
+      <div class="entry-sub">Equipment Knowledge Quiz · 三設備各 20 題，共 60 題</div>
+    </div>
+    <div class="entry-body">
+      <div class="entry-desc">請填寫個人資料後開始作答。測驗完成後成績將自動儲存至本機，可在「測驗紀錄」分頁查閱歷次記錄。</div>
+      <div class="form-group">
+        <label class="form-label" for="inp-name">姓名 <span>*</span></label>
+        <input class="form-input" id="inp-name" type="text" placeholder="請輸入姓名" maxlength="20" onkeydown="if(event.key==='Enter')document.getElementById('inp-title').focus()">
+        <div class="form-err" id="err-name">請輸入姓名</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inp-title">職稱 <span>*</span></label>
+        <input class="form-input" id="inp-title" type="text" placeholder="例：輪機長、大副、機匠" maxlength="20" onkeydown="if(event.key==='Enter')document.getElementById('inp-vessel').focus()">
+        <div class="form-err" id="err-title">請輸入職稱</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inp-vessel">所屬船舶 <span>*</span></label>
+        <input class="form-input" id="inp-vessel" type="text" placeholder="例：MP Dagoda、H760" maxlength="30" onkeydown="if(event.key==='Enter')startQuiz()">
+        <div class="form-err" id="err-vessel">請輸入所屬船舶</div>
+      </div>
+    </div>
+    <div class="entry-footer">
+      <button class="btn-start" onclick="startQuiz()">開始測驗</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title">
+      <span class="header-badge">H760 H770 H793</span>
+      <div>
+        <div class="header-name">SC 27 — 設備知識測驗</div>
+        <div class="header-sub">Equipment Knowledge Quiz · 三設備各 20 題，共 60 題</div>
+      </div>
+    </div>
+    <div class="score-area">
+      <div class="score-pill correct"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span id="sc-c">0</span></div>
+      <span class="score-divider">/</span>
+      <div class="score-pill wrong"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span id="sc-w">0</span></div>
+      <span class="score-divider">·</span>
+      <div class="score-pill remain">剩 <span id="sc-r">60</span></div>
+      <div class="user-chip" id="user-chip" style="display:none">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <strong id="uc-name"></strong>
+        <span id="uc-title" style="color:var(--text3)"></span>
+        <span style="color:var(--border2)">·</span>
+        <span id="uc-vessel" style="color:var(--text3)"></span>
+      </div>
+      <button class="btn-reset" onclick="resetAll()">重置 / 換人</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn me active" onclick="showTab('me',this)">⚙ 主機 + 齒輪箱 <span class="tab-count" id="tc-me">0/20</span></button>
+    <button class="tab-btn gen"       onclick="showTab('gen',this)">⚡ 發電機 <span class="tab-count" id="tc-gen">0/20</span></button>
+    <button class="tab-btn prop"      onclick="showTab('prop',this)">⚓ 推進系統 (FPP) <span class="tab-count" id="tc-prop">0/20</span></button>
+    <button class="tab-btn rec"       onclick="showTab('rec',this)">📋 測驗紀錄</button>
+  </div>
+</nav>
+
+<div class="result-overlay" id="result-overlay" style="display:none" onclick="backdropClose(event)">
+  <div class="result-modal" id="result-modal"></div>
+</div>
+
+<main class="main">
+  <div id="sec-me"   class="section active"></div>
+  <div id="sec-gen"  class="section"></div>
+  <div id="sec-prop" class="section"></div>
+  <div id="sec-rec"  class="section"></div>
+</main>
+
+<script>
+/* ── Raw question bank ─────────────────────────────────────────────────────
+   correct: 正確答案字串
+   wrong:   三個錯誤選項（陣列）
+   shuffle() 在初始化時隨機排列四個選項，並更新 ans 索引
+   ───────────────────────────────────────────────────────────────────────── */
+
+const RAW = {
+  me: {
+    label:'主機 + 齒輪箱', icon:'⚙', accentVar:'--blue', barClass:'me-bar', titleClass:'me-title',
+    qs:[
+      { q:'CAT C32 主機的額定連續功率（MCR）為何？',
+        correct:'1081 kW（1500 BHP）',
+        wrong:['895 kW（1200 BHP）','1250 kW（1675 BHP）','750 kW（1005 BHP）'],
+        exp:'CAT C32 額定功率為 1081 kW（1500 BHP），此為船級審定之連續額定輸出值（MCR），為主機銘牌標示值。' },
+
+      { q:'CAT C32 主機的額定轉速為何？',
+        correct:'650 rpm',
+        wrong:['1200 rpm','1000 rpm','450 rpm'],
+        exp:'CAT C32 在本船推進應用中的額定轉速為 650 rpm（機型最高可達 2400 rpm）；需透過 ZF 3050V 齒輪箱減速後驅動螺旋槳以提升推力效率。' },
+
+      { q:'CAT C32 主機額定轉速為 650 RPM，依轉速範圍屬於哪種柴油機分類？',
+        correct:'高速柴油機（> 1000 rpm）',
+        wrong:['中速柴油機（200–1000 rpm）','低速柴油機（< 200 rpm）','燃氣渦輪機'],
+        exp:'CAT C32 最高轉速可達 2300 rpm，屬高速柴油機（> 1000 rpm）；本船以 650 rpm 額定轉速驅動螺旋槳，是該機型針對此推進應用的輸出設定，並非其機型分類依據。' },
+
+      { q:'CAT C32 主機電氣起動系統的工作電壓為何？',
+        correct:'24 VDC',
+        wrong:['12 VDC','48 VDC','110 VDC'],
+        exp:'C32 採 24 VDC 電氣起動，需確保蓄電池組電壓充足（一般要求 ≥ 22V）才能驅動起動馬達達到最低起動轉速。' },
+
+      { q:'ZF 3050V 齒輪箱的減速比為何？',
+        correct:'3.0 ：1',
+        wrong:['2.0 ：1','2.5 ：1','4.5 ：1'],
+        exp:'ZF 3050V 減速比 3.0:1，將主機 650 rpm 降至螺旋槳軸約 217 rpm，使螺旋槳在較低轉速下產生更大推力。' },
+
+      { q:'FMEA 中 RPN（風險優先數）的計算公式為何？',
+        correct:'嚴重度（S）× 發生率（O）× 偵測度（D）',
+        wrong:['嚴重度（S）＋ 發生率（O）＋ 偵測度（D）','嚴重度（S）× 發生率（O）','嚴重度（S）÷ 偵測度（D）'],
+        exp:'RPN = S × O × D，三因子各 1–10 評分；三者相乘的結果最大為 1000，值越高代表該失效模式越需優先改善。' },
+
+      { q:'在本船 FMEA 中，RPN 值達多少以上列為「高風險」、需立即採取糾正行動？',
+        correct:'≥ 200',
+        wrong:['≥ 50','≥ 100','≥ 300'],
+        exp:'本船 FMEA 分級：RPN ≥ 200 高風險（立即處置）；100–199 中風險（定期監控）；< 100 低風險（預防維護）。' },
+
+      { q:'失效模式 ME-01「主機無法啟動」的 RPN 值為何？（嚴重度 8、發生率 6、偵測度 5）',
+        correct:'240',
+        wrong:['175','210','160'],
+        exp:'ME-01：S=8 × O=6 × D=5 = 240，為四個主機失效模式中 RPN 最高，屬高風險，船隻將完全喪失推進能力。' },
+
+      { q:'失效模式 ME-03「潤滑油壓力低警報」的 RPN 值為何？（嚴重度 7、發生率 6、偵測度 5）',
+        correct:'210',
+        wrong:['240','175','160'],
+        exp:'ME-03：S=7 × O=6 × D=5 = 210，屬高風險，若不及時處置會導致軸承乾摩擦、曲軸損壞及主機緊急停機。' },
+
+      { q:'在主機的四個失效模式（ME-01 至 ME-04）中，RPN 值最低的是哪一個？',
+        correct:'ME-04 齒輪箱異常（RPN 160）',
+        wrong:['ME-02 高溫警報（RPN 175）','ME-03 潤滑油壓力低（RPN 210）','ME-01 無法啟動（RPN 240）'],
+        exp:'ME-04：S=8 × O=4 × D=5 = 160，屬中風險；ME-02 RPN=175、ME-03 RPN=210、ME-01 RPN=240。' },
+
+      { q:'ME-01「主機無法啟動」時，應最優先檢查哪個項目？',
+        correct:'24 V 蓄電池電壓及起動馬達電路',
+        wrong:['海水冷卻流量及濾器狀況','排氣背壓是否過高','板式熱交換器是否結垢'],
+        exp:'C32 採 24 VDC 起動，電池電壓不足或起動馬達電路開路是最常見原因，應先確認電路再逐一檢查燃油、ECU 等項目。' },
+
+      { q:'燃油系統排氣（Bleeding / Priming）的主要目的為何？',
+        correct:'排除燃油管路中的空氣，確保供油連續不中斷',
+        wrong:['降低排氣背壓，提升燃燒效率','清除冷卻水水垢，恢復熱交換效率','重置 ECU 中的故障記憶碼'],
+        exp:'燃油系統若存在氣泡，噴油器無法獲得穩定油壓，導致起動失敗或運轉中熄火；排氣可確保管路完整充填。' },
+
+      { q:'海水冷卻系統中，最需要「定期計畫性更換」的磨耗件為何？',
+        correct:'海水泵橡皮葉輪（Rubber Impeller）',
+        wrong:['板式熱交換器（Plate Heat Exchanger）','汽缸套（Cylinder Liner）','節溫器外殼（Thermostat Housing）'],
+        exp:'橡皮葉輪若乾轉或在高溫下運轉，會快速碎裂並堵塞下游管路；應依廠家週期（通常每年或每 500 小時）預防性更換。' },
+
+      { q:'主機高溫警報（ME-02）觸發後，操作人員應優先執行何種處置？',
+        correct:'降低主機負荷並立即檢查海水濾器 / 海底閥是否阻塞',
+        wrong:['立即手動停俥以防止主機損壞','向膨脹水箱補充淡水以降溫','啟動備用主機切換推進'],
+        exp:'應先降負荷並排查海水側（濾器堵塞、海底閥關閉、橡皮葉輪損壞）；若冷卻無法恢復且溫度持續攀升，再考慮停俥。' },
+
+      { q:'潤滑油壓力低警報時，下列何者與立即處置最無直接關係？',
+        correct:'確認排氣消音器（Silencer）是否損壞',
+        wrong:['確認機油油位是否在下限以上','檢查機油濾芯壓差是否異常偏高','確認冷卻水是否滲入潤滑油（乳化）'],
+        exp:'排氣消音器屬排氣系統，與潤滑油壓力無關；油壓低應優先確認油位、濾芯通暢度及油液污染（水混油）狀況。' },
+
+      { q:'ZF 3050V 齒輪箱離合器打滑（ME-04），導致無法傳遞額定扭矩，最可能的直接原因為何？',
+        correct:'齒輪箱潤滑油壓力不足或多片式離合器摩擦片磨耗',
+        wrong:['主機轉速設定過高（超過 650 rpm 額定）','海水冷卻系統流量不足','齒輪箱減速比設定錯誤'],
+        exp:'ZF 3050V 採液壓多片式離合器，需足夠油壓夾緊摩擦片以傳遞扭矩；油壓不足或摩擦片磨耗均會導致打滑失效。' },
+
+      { q:'Vulkan Vulastik L 彈性聯軸器（裝設於主機與齒輪箱之間）的主要功能為何？',
+        correct:'吸收主機燃爆衝擊產生的扭轉振動，並容許安裝時的角度與軸向不對中',
+        wrong:['提高 ZF 3050V 齒輪箱的傳動減速比','為齒輪箱提供額外的潤滑油冷卻','控制螺旋槳螺距角度的切換'],
+        exp:'彈性聯軸器的橡皮元件緩衝主機衝擊扭矩，並容許裝配不對中；若老化龜裂，振動會直接傳入齒輪箱造成異常磨耗。' },
+
+      { q:'節溫器（Thermostat）在主機海水冷卻系統中扮演什麼角色？',
+        correct:'依冷卻水溫度自動調節旁通流量，使主機維持最佳工作溫度範圍',
+        wrong:['自動控制燃油噴射壓力與時機','依油溫調節機油黏度等級','偵測並記錄 ECU 電路過溫警報'],
+        exp:'節溫器感測冷卻水出口溫度；低溫時關閉主流通道、水短路預熱，達工作溫度後逐步全開冷卻；卡死在關閉位置會引發高溫。' },
+
+      { q:'定期進行潤滑油油樣分析（SOAP — Spectroscopic Oil Analysis Program）的主要目的為何？',
+        correct:'分析油液中的磨耗金屬微粒（鐵、銅、鋁等），及早預測軸承及機件的異常磨耗',
+        wrong:['確認燃油中硫含量是否符合 IMO 規範','量測冷卻水的硬度與 pH 值','校驗機油濾芯的過濾精度等級'],
+        exp:'SOAP 利用光譜分析油液中的金屬元素，可在零件發生重大故障前數百小時即預警，屬預知性維護（PdM）工具。' },
+
+      { q:'ECU（Engine Control Unit）在 CAT C32 主機中的核心功能為何？',
+        correct:'即時監控各感測器數據，控制電子噴油時機 / 噴油量，並執行保護性停機邏輯',
+        wrong:['控制 ZF 3050V 齒輪箱離合器的接合與脫離','調節 KOHLER 發電機的輸出電壓','管理螺旋槳的螺距角度調整'],
+        exp:'C32 ECU 整合所有感測器訊號（轉速、溫度、壓力），精確控制電子噴油；異常時觸發警報並執行減載或停機保護。' },
+    ]
+  },
+
+  gen: {
+    label:'發電機', icon:'⚡', accentVar:'--teal', barClass:'gen-bar', titleClass:'gen-title',
+    qs:[
+      { q:'KOHLER 35EFKOZD 發電機的額定輸出功率為何？',
+        correct:'35 eKW',
+        wrong:['25 eKW','45 eKW','50 eKW'],
+        exp:'KOHLER 35EFKOZD 額定功率為 35 eKW；本船 Port / Stbd 各裝一台，作為港作及海上作業的輔助電力來源。' },
+
+      { q:'本船 KOHLER 35EFKOZD 發電機的額定輸出電壓為何？',
+        correct:'415 V',
+        wrong:['440 V','380 V','220 V'],
+        exp:'本船發電機輸出電壓為 415 V，符合 IEC 60092 船用低壓三相配電標準；不同於部分船隻使用的 440 V（60 Hz）系統。' },
+
+      { q:'本船 KOHLER 35EFKOZD 發電機的額定輸出頻率為何？',
+        correct:'50 Hz',
+        wrong:['60 Hz','400 Hz','45 Hz'],
+        exp:'本船發電機額定頻率為 50 Hz，由轉速決定；轉速每下降 1%，頻率約下降 0.5 Hz，影響所有頻率敏感設備的正常運作。' },
+
+      { q:'本船 KOHLER 35EFKOZD 發電機的額定相數為何？',
+        correct:'三相（3 Phase）',
+        wrong:['單相（1 Phase）','兩相（2 Phase）','六相（6 Phase）'],
+        exp:'船用電力系統採三相設計，提供更高的傳輸效率、更均勻的電磁力矩，並可直接驅動三相感應電機（泵浦、風機等）。' },
+
+      { q:'KOHLER 35EFKOZD 發電機的額定功率因數（Power Factor）為何？',
+        correct:'0.80（滯後 / Lagging）',
+        wrong:['0.90（滯後）','0.75（滯後）','1.00（純電阻）'],
+        exp:'額定功率因數 0.80 滯後，是計算視在容量（kVA）的基準值；感性負載（電機、變壓器）使電流落後電壓，形成滯後 PF。' },
+
+      { q:'KOHLER 35EFKOZD 的 IP 防護等級為何？',
+        correct:'IP23',
+        wrong:['IP44','IP55','IP65'],
+        exp:'IP23：防止 ≥12.5 mm 固體（手指）侵入，及 60° 角內直射水；適合機艙環境，但不適合直接沖水或積水環境。' },
+
+      { q:'IP 防護等級中，IP23 第一個數字「2」代表什麼含義？',
+        correct:'防止直徑 12.5 mm 以上的固體（相當於手指）進入',
+        wrong:['完全防塵（粉塵無法進入）','防止直徑 1 mm 以上的細小固體進入','防止直徑 50 mm 以上的大型固體進入'],
+        exp:'IP 第一碼（固體防護）：0=無保護、1≥50mm、2≥12.5mm（手指）、3≥2.5mm（工具）、4≥1mm（金屬線）、5防塵、6完全防塵。' },
+
+      { q:'IP 防護等級中，IP23 第二個數字「3」代表什麼含義？',
+        correct:'防止 60° 角內（從垂直向下至 60°）的直射水侵入',
+        wrong:['完全防水浸沒（可在水中使用）','防止任何角度強力噴水侵入','防止任何角度濺水侵入'],
+        exp:'IP 第二碼（液體防護）：0=無保護、1垂直滴水、2斜15°、3直射（60°）、4濺水、5噴水、6強力噴水、7短時浸水、8連續浸水。' },
+
+      { q:'AVR（自動電壓調節器）在 KOHLER 發電機中的主要功能為何？',
+        correct:'感測輸出電壓並自動調節勵磁電流，使輸出電壓維持在額定值附近',
+        wrong:['感測轉速並自動調節油門，使輸出頻率穩定','偵測斷路器跳脫後自動執行復歸','管理船上蓄電池的充放電循環'],
+        exp:'AVR 形成電壓閉迴路控制；輸出電壓偏低時增加勵磁電流（磁場增強→電壓升），偏高時減少；AVR 損壞將失去電壓控制能力。' },
+
+      { q:'KOHLER 發電機啟動並達到額定轉速後，輸出電壓仍為零，最可能原因為何？',
+        correct:'AVR 故障或轉子殘磁消失，無法建立初始磁場',
+        wrong:['主配電盤斷路器跳脫，電壓存在但未輸出至匯流排','負載過重導致發電機立即過載','海水冷卻水溫過高觸發保護停機'],
+        exp:'自激式發電機依賴轉子殘磁感應初始電壓，再由 AVR 放大；殘磁消失或 AVR 故障時，電壓無法「起飛」，輸出為零。' },
+
+      { q:'「勵磁（Flashing the Field）」程序的操作目的為何？',
+        correct:'對勵磁繞組短暫施加外部直流電源（蓄電池），以恢復轉子消失的殘磁',
+        wrong:['對 AVR 電路執行重置以清除內部記憶體','測試主斷路器在額定電流下的跳脫特性','校驗發電機輸出頻率計的顯示精度'],
+        exp:'勵磁程序：以電池（24V）短暫通過勵磁繞組，在轉子鐵芯中留下磁性殘留；完成後轉子恢復殘磁，發電機可再次自激建壓。' },
+
+      { q:'若 KOHLER 35EFKOZD 額定 35 eKW、功率因數 0.80，其額定視在容量（kVA）為何？',
+        correct:'43.75 kVA',
+        wrong:['35.00 kVA','28.00 kVA','50.00 kVA'],
+        exp:'視在容量（kVA）= 有功功率（kW）÷ 功率因數（PF）= 35 ÷ 0.80 = 43.75 kVA；此值決定發電機導線截面積與斷路器額定電流。' },
+
+      { q:'本船單機容量 35 eKW，最有效預防過載跳脫的操作方式為何？',
+        correct:'大容量感性負載（空調壓縮機、泵浦）採錯開時序逐一啟動，避免突入電流同時峰值',
+        wrong:['將主斷路器跳脫電流設定提高至 120% 額定電流','在大負載啟動前先降低發電機轉速','接入大負載前先暫時切斷所有小負載'],
+        exp:'大型電機啟動時突入電流為額定的 5–8 倍；35 eKW 容量有限，錯開啟動是最有效防止突入電流峰值超載的操作手段。' },
+
+      { q:'發電機主斷路器跳脫後，在重啟發電機之前必須優先完成什麼？',
+        correct:'查明跳脫原因（過載 / 短路 / 接地故障）並排除故障',
+        wrong:['確認主機海水冷卻水溫是否正常','補充發電機曲軸箱潤滑油','等待發電機完全冷卻至室溫'],
+        exp:'未排除根本原因即強制重啟，將立即造成二次跳脫，甚至因過電流損壞發電機繞組絕緣或保護元件。' },
+
+      { q:'定期進行發電機振動頻譜分析的主要目的為何？',
+        correct:'識別軸承缺陷特徵頻率（BPFI / BPFO / BSF）或轉子不平衡，在故障前預警',
+        wrong:['精確量測發電機的燃油消耗率（g/kWh）','確認輸出電壓波形是否有諧波失真','校驗電流互感器（CT）的轉換精度'],
+        exp:'振動頻譜分析是預知性維護（PdM）的核心工具；軸承磨耗的特徵頻率出現時，可提前安排停機更換，避免突發失效。' },
+
+      { q:'全船發生斷電（Blackout）時，恢復電力的正確操作順序為何？',
+        correct:'先啟動發電機建立穩定電壓與頻率，確認正常後再逐步分批接入負載',
+        wrong:['立即合上所有配電斷路器後再啟動發電機','先啟動最大容量設備以確認發電機穩定性','等待自動恢復電力系統（ARS）自動完成所有操作'],
+        exp:'電壓 / 頻率未穩定即合閘會造成二次跳脫；正確程序是先確認電源穩定，再依用電優先序（導航→通訊→推進→生活）逐步恢復負載。' },
+
+      { q:'失效模式 GEN-01「無法建壓」的 RPN 值為何？（嚴重度 6、發生率 6、偵測度 5）',
+        correct:'180',
+        wrong:['90','140','240'],
+        exp:'GEN-01：S=6 × O=6 × D=5 = 180，屬中風險；後果為全船失去 415V 輔助電力，影響導航、通訊及生活設施。' },
+
+      { q:'失效模式 GEN-03「異常振動 / 噪音」的 RPN 值為何？（嚴重度 5、發生率 3、偵測度 6）',
+        correct:'90',
+        wrong:['140','180','120'],
+        exp:'GEN-03：S=5 × O=3 × D=6 = 90，為三個發電機失效模式中 RPN 最低，列為預防維護項目，定期進行振動分析即可管控。' },
+
+      { q:'下列何者不是 GEN-03「發電機異常振動 / 噪音」的可能原因？',
+        correct:'AVR 輸出勵磁電流值過高',
+        wrong:['對地腳螺絲（Base Bolt）鬆動','軸承磨耗間隙增大','轉子（Rotor）不平衡'],
+        exp:'AVR 控制電壓屬電氣範疇，不引起機械振動；GEN-03 的振動原因均為機械因素：不平衡、鬆動、磨耗、防振墊老化。' },
+
+      { q:'發電機功率因數偏低（如 PF = 0.60）對機組的主要不利影響為何？',
+        correct:'相同有功功率輸出下電流增大，導致導線銅損增加、發電機溫升偏高且容量利用率下降',
+        wrong:['輸出電壓自動升高，超過設備耐壓等級','發電機轉速自動降低，頻率偏離 50 Hz','燃油消耗顯著減少，降低運轉成本'],
+        exp:'kVA = kW ÷ PF；PF 降低時視在容量增大，電流增大；I²R 銅損增加使繞組溫升偏高，同時 35 eKW 實際可供有效功率相對減少。' },
+    ]
+  },
+
+  prop: {
+    label:'推進系統 (FPP)', icon:'⚓', accentVar:'--coral', barClass:'prop-bar', titleClass:'prop-title',
+    qs:[
+      { q:'本船 FPP（固定螺距螺旋槳）的外徑規格為何？',
+        correct:'1200 mm',
+        wrong:['900 mm','1050 mm','1500 mm'],
+        exp:'FPP 螺旋槳外徑 1200 mm，由 MENCAST 製造；螺旋槳直徑越大，在相同轉速下可推動更多水量，提升低速推力效率。' },
+
+      { q:'本船螺旋槳的葉片數為何？',
+        correct:'5 葉片（5 Blades）',
+        wrong:['3 葉片','4 葉片','6 葉片'],
+        exp:'本船採 5 葉片設計；葉片數增加可分散推進脈動頻率、降低振動傳遞至船體，但材料成本及製造複雜度也隨之提升。' },
+
+      { q:'本船螺旋槳的鑄造材質為何？',
+        correct:'鎳鋁青銅（Nickel Aluminum Bronze，NiAlBr）',
+        wrong:['316L 不鏽鋼（Austenitic Stainless Steel）','錳青銅（Manganese Bronze）','鑄鐵（Cast Iron）'],
+        exp:'NiAlBr 結合高強度、優異抗海水腐蝕性及良好的抗空蝕性，是現代船用螺旋槳及船用泵浦葉輪的主流材質。' },
+
+      { q:'Port（左舷）側螺旋槳的旋向（從船尾朝船頭方向觀看）為何？',
+        correct:'CCW（逆時針，Counter-Clockwise）',
+        wrong:['CW（順時針，Clockwise）','雙向可在操控台切換','依主機轉向臨時決定'],
+        exp:'Port 側為 CCW（逆時針），Stbd 側為 CW（順時針），形成「對轉（Counter-rotating）」設計，使兩軸橫向分力相互抵消。' },
+
+      { q:'Stbd（右舷）側螺旋槳的旋向（從船尾朝船頭方向觀看）為何？',
+        correct:'CW（順時針，Clockwise）',
+        wrong:['CCW（逆時針）','與 Port 側相同方向','依齒輪箱設定臨時切換'],
+        exp:'Stbd 側為 CW（順時針），與 Port 側 CCW 構成對轉配置；此設計使兩螺旋槳產生的橫向偏轉力互相抵消，改善直線追蹤性。' },
+
+      { q:'本船 FPP 螺旋槳的製造商為何？',
+        correct:'MENCAST',
+        wrong:['CAT Marine','ZF Marine','KOHLER Marine'],
+        exp:'本船螺旋槳由 MENCAST（新加坡海事製造商）製造，規格為直徑 1200 mm、5 葉片、鎳鋁青銅（NiAlBr）材質。' },
+
+      { q:'FPP（固定螺距螺旋槳）的推力大小主要靠什麼手段控制？',
+        correct:'調整主機轉速的高低',
+        wrong:['在運轉中調整葉片螺距角度','透過舵角改變水流方向來增減推力','調整海水冷卻流量影響主機出力'],
+        exp:'FPP 葉片螺距固定，無調距機構；唯一的推力調節手段是改變主機轉速，前後進則須靠齒輪箱離合器換向實現。' },
+
+      { q:'FPP 與 CPP（可調螺距螺旋槳）在設計上的關鍵差異為何？',
+        correct:'FPP 葉片固定、靠主機轉速及齒輪箱換向控制推力方向；CPP 可在運轉中調整葉片螺距及推力方向',
+        wrong:['FPP 不需要齒輪箱即可直接驅動，CPP 必須搭配齒輪箱','FPP 葉片可在靠泊時由潛水員調整，CPP 需在乾塢才能調整','FPP 無法執行倒俥，CPP 可雙向推進'],
+        exp:'FPP 結構簡單、維護成本低；CPP 可在固定主機轉速下調距控制推力大小及方向，操縱靈活但結構複雜且造價高。' },
+
+      { q:'鎳鋁青銅（NiAlBr）被選為螺旋槳材質的最核心理由為何？',
+        correct:'同時具備優異的抗海水腐蝕性、高強度及良好的抗空蝕（Cavitation Resistance）性',
+        wrong:['重量最輕，可大幅降低螺旋槳安裝難度','原料來源廣泛，採購成本最低廉','具有磁性，便於螺旋槳拆裝時的電磁吊裝定位'],
+        exp:'NiAlBr 抗腐蝕性來自 Al₂O₃ 鈍化膜；高強度可承受螺旋槳運轉扭力及空蝕衝擊；相較於錳青銅，抗空蝕侵蝕性更優越。' },
+
+      { q:'FPP 推力突然下降並同時出現異常振動（天氣良好、海況平靜時），最常見的直接原因為何？',
+        correct:'螺旋槳葉片纏繞繩索 / 漁網，或葉片發生崩裂 / 變形',
+        wrong:['ECU 通訊故障造成噴油量驟減','發電機輸出電壓過低影響控制系統','主機潤滑油壓力下降觸發保護限速'],
+        exp:'FPP 螺距固定、無可調機構，良好海況下推力突降伴隨振動，絕大多數原因是異物纏繞葉片或葉片實體損傷（崩裂 / 彎曲）。' },
+
+      { q:'螺旋槳空蝕（Cavitation）對 NiAlBr 葉片造成的主要物理損害為何？',
+        correct:'氣泡崩陷產生的微射流衝擊葉面，造成金屬疲勞侵蝕剝落，推力下降且振動加劇',
+        wrong:['使葉片螺距角度產生永久偏轉，影響推力方向','增加螺旋槳轉動阻力，但不損傷葉片金屬','導致軸接地電路電阻值升高，引發電腐蝕報警'],
+        exp:'空蝕：低壓區水汽化→氣泡生成→移至高壓區→氣泡崩潰（≥GPa 衝擊壓力）→葉面金屬蜂巢狀侵蝕，典型損害為麻點及材料缺損。' },
+
+      { q:'發現尾管軸封（Stern Tube Lip Seal）滲漏、海水開始滲入機艙，正確的應急處置為何？',
+        correct:'持續監控進水速率、確保舵底泵正常運作，控制航速以降低軸封負荷，並安排儘快返港更換',
+        wrong:['立即提高主機轉速，利用螺旋槳水壓反向止水','切換至另一台發電機，以避免電氣設備受海水損壞','立即停俥並拋錨，等待拖輪協助'],
+        exp:'軸封滲漏屬受控進水風險；監控進水量確認舵底泵可有效排水，降速減少軸封動態磨損；若進水急增需立即呼叫支援並考慮棄進。' },
+
+      { q:'下列哪種因素最容易加速尾管軸封（Stern Tube Seal）的磨耗失效？',
+        correct:'軸系不對中（造成唇形密封件偏磨）及螺旋槳纏繞繩索（直接切割損傷密封唇緣）',
+        wrong:['尾管自油油箱油位過高，造成軸封溢壓','發電機負載率過高，導致機艙溫度升高','海水濾器未定期清洗，海水含砂量增加'],
+        exp:'軸系不對中使密封唇緣承受周期性偏移負荷，產生局部高磨損；繩索纏繞可直接撕裂或切割唇形密封件，導致急性失效。' },
+
+      { q:'FPP 軸系裝設「軸接地裝置（Shaft Earthing Device with Carbon Brush）」的主要目的為何？',
+        correct:'提供低電阻回路將軸上的感應電流導走，防止軸承及螺旋槳遭受電腐蝕（Electrolytic Corrosion）',
+        wrong:['作為螺旋槳轉速感測器，提供轉速訊號給橋樓顯示','偵測螺旋槳是否纏繞異物並觸發警報','控制 Port / Stbd 螺旋槳旋轉方向的切換'],
+        exp:'船體電位差使電流沿「軸→軸承→船體」路徑放電，在軸承滾子及滾道上形成電蝕麻點；軸接地裝置提供低阻抗旁路避免此損壞。' },
+
+      { q:'P-Bracket（艉軸支承架）內的 Cutless Bearing 磨耗後，最主要的後果為何？',
+        correct:'軸的徑向支撐力減弱，導致軸端晃動量增大及軸系振動加劇',
+        wrong:['主機冷卻水溫度異常升高','KOHLER 發電機無法正常建壓','ZF 3050V 齒輪箱油壓異常偏高'],
+        exp:'Cutless Bearing 為外軸管末端的水潤滑式徑向軸承；磨耗後徑向間隙增大，軸端晃動（run-out）加大，振動傳遞至船體結構。' },
+
+      { q:'本船採用「對轉（Counter-Rotating）」螺旋槳配置（Port 側 CCW、Stbd 側 CW）的主要目的為何？',
+        correct:'使左右螺旋槳的橫向偏轉力（Paddle Wheel Effect）相互抵消，提升直線航行的穩定性',
+        wrong:['提高各側螺旋槳的最高可達轉速','使 Port / Stbd 螺旋槳葉片可以互換共用備品','降低 ZF 3050V 齒輪箱所需的減速比'],
+        exp:'單軸船隻螺旋槳旋轉產生橫向偏轉（船尾側移）；雙軸對轉設計使兩側橫向分力方向相反、大小相等，相互平衡消除偏轉。' },
+
+      { q:'5 葉片螺旋槳設計相較於 3 葉片或 4 葉片設計的主要優勢為何？',
+        correct:'推進脈動頻率提高且振幅降低，有效減少傳遞至船體的振動，同時提升整體螺旋槳效率',
+        wrong:['每片葉片製造成本顯著降低，降低整體採購費用','單片葉片損壞時可單獨更換，維修更方便快速','可允許螺旋槳在更高轉速下運轉，縮短加速時間'],
+        exp:'葉片數越多，每片葉片通過低速伴流區（Wake Field）的頻率越分散，推進脈動週期縮短，振動激振力減小，乘客舒適度提升。' },
+
+      { q:'尾管自油油箱（Stern Tube Lubricating Oil Tank）在推進系統中的主要功能為何？',
+        correct:'利用靜水頭（重力）為尾管白合金滑動軸承提供連續潤滑油，防止乾摩擦損壞',
+        wrong:['儲存燃油作為主機緊急備用油源','冷卻螺旋槳葉片表面，防止空蝕產生的熱累積','提供軸接地裝置的導電液體介質'],
+        exp:'尾管油箱安裝於高於水線的位置，靠重力連續供油至尾管軸承；若油箱液位下降（警報觸發），應立即查明是否有油封滲漏。' },
+
+      { q:'失效模式 PROP-01「螺旋槳推力下降 / 振動」的 RPN 值為何？（嚴重度 8、發生率 6、偵測度 5）',
+        correct:'240',
+        wrong:['120','160','220'],
+        exp:'PROP-01：S=8 × O=6 × D=5 = 240，與 ME-01 並列全船 FMEA 最高 RPN，屬高風險，直接影響船隻推進能力及操縱性。' },
+
+      { q:'螺旋槳空蝕（Cavitation）現象最根本的物理成因為何？',
+        correct:'葉片局部流速過高，使葉面靜壓降低至液體的飽和蒸氣壓以下，導致水在葉面汽化形成氣泡',
+        wrong:['海水溫度偏低使水分子凍結在葉片表面形成冰晶','主機轉速過低使螺旋槳幾乎停轉，水流停滯氧化葉面','潤滑油壓力過高透過軸系傳導至螺旋槳，造成葉面壓力異常'],
+        exp:'空蝕（Cavitation）本質是相變：白努利效應使葉面局部壓力 < 飽和蒸氣壓 → 水沸騰汽化 → 氣泡形成；氣泡在高壓區崩潰（Implosion）時造成侵蝕。' },
+    ]
+  }
+};
+
+/* ── Shuffle & State ──────────────────────────────────────────────────── */
+
+let DATA = {};
+let answered = {};
+let correctCount = 0;
+const TOTAL = 60;
+const KEYS = ['me','gen','prop'];
+let userInfo = { name:'', title:'', vessel:'' };
+
+/* ── Entry ────────────────────────────────────────────────────────────── */
+
+function startQuiz() {
+  const name   = document.getElementById('inp-name').value.trim();
+  const title  = document.getElementById('inp-title').value.trim();
+  const vessel = document.getElementById('inp-vessel').value.trim();
+  let valid = true;
+  [['name',name],['title',title],['vessel',vessel]].forEach(([f,v]) => {
+    const inp = document.getElementById('inp-'+f);
+    const err = document.getElementById('err-'+f);
+    if (!v) { inp.classList.add('err'); err.classList.add('show'); valid = false; }
+    else     { inp.classList.remove('err'); err.classList.remove('show'); }
+  });
+  if (!valid) return;
+  userInfo = { name, title, vessel };
+  document.getElementById('uc-name').textContent   = name;
+  document.getElementById('uc-title').textContent  = title;
+  document.getElementById('uc-vessel').textContent = vessel;
+  document.getElementById('user-chip').style.display = 'flex';
+  document.getElementById('entry-overlay').style.display = 'none';
+}
+
+/* ── Records ──────────────────────────────────────────────────────────── */
+
+const REC_KEY = 'sc27-quiz-records';
+
+function saveRecord() {
+  const secScores = {};
+  KEYS.forEach(k => { secScores[k] = DATA[k].qs.filter((q,i) => answered[k+'_'+i] === q.ans).length; });
+  const pct = Math.round(correctCount / TOTAL * 100);
+  const r   = getRating(correctCount, TOTAL);
+  const rec = {
+    id: Date.now(),
+    name:   userInfo.name,
+    title:  userInfo.title,
+    vessel: userInfo.vessel,
+    date:   new Date().toLocaleString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    me: secScores.me, gen: secScores.gen, prop: secScores.prop,
+    total: correctCount, pct,
+    grade: r.grade, label: r.label,
+    gc: r.color, gb: r.bg, gbr: r.border
+  };
+  const list = JSON.parse(localStorage.getItem(REC_KEY) || '[]');
+  list.unshift(rec);
+  localStorage.setItem(REC_KEY, JSON.stringify(list));
+}
+
+function renderRecords() {
+  const el   = document.getElementById('sec-rec');
+  const list = JSON.parse(localStorage.getItem(REC_KEY) || '[]');
+  if (list.length === 0) {
+    el.innerHTML = `<div class="rec-empty">尚無測驗紀錄<br><span style="font-size:12px;margin-top:6px;display:block">完成一次完整 60 題測驗後將自動儲存</span></div>`;
+    return;
+  }
+  const rows = list.map((r,i) => `
+    <tr>
+      <td>${list.length - i}</td>
+      <td style="white-space:nowrap">${r.date}</td>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.title}</td>
+      <td>${r.vessel}</td>
+      <td><span class="grade-chip" style="color:${r.gc};background:${r.gb};border-color:${r.gbr}">${r.grade}</span></td>
+      <td style="font-weight:700;color:${r.pct>=80?'var(--green-text)':r.pct>=60?'var(--amber-text)':'var(--red-text)'}">${r.pct}%</td>
+      <td>${r.total} / 60</td>
+      <td>${r.me} / 20</td>
+      <td>${r.gen} / 20</td>
+      <td>${r.prop} / 20</td>
+    </tr>`).join('');
+  el.innerHTML = `
+    <div class="rec-actions">
+      <span class="rec-meta">共 ${list.length} 筆紀錄，儲存於本機瀏覽器</span>
+      <button class="btn-clear" onclick="clearRecords()">清除所有紀錄</button>
+    </div>
+    <div class="rec-table-wrap">
+      <table class="rec-table">
+        <thead><tr>
+          <th>#</th><th>日期時間</th><th>姓名</th><th>職稱</th><th>所屬船舶</th>
+          <th>等級</th><th>得分率</th><th>總分</th><th>⚙ 主機</th><th>⚡ 發電機</th><th>⚓ 推進</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function clearRecords() {
+  if (!confirm('確定要清除所有測驗紀錄？此操作無法復原。')) return;
+  localStorage.removeItem(REC_KEY);
+  renderRecords();
+}
+
+function shuffleOpts(q) {
+  const opts = [q.correct, q.wrong[0], q.wrong[1], q.wrong[2]];
+  const order = [0,1,2,3];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return {
+    q: q.q,
+    opts: order.map(i => opts[i]),
+    ans: order.indexOf(0),
+    exp: q.exp
+  };
+}
+
+function initData() {
+  DATA = {};
+  KEYS.forEach(k => {
+    const raw = RAW[k];
+    DATA[k] = {
+      ...raw,
+      qs: raw.qs.map(q => shuffleOpts(q))
+    };
+  });
+}
+
+/* ── Render ───────────────────────────────────────────────────────────── */
+
+function renderSection(key) {
+  const sec = DATA[key];
+  const el = document.getElementById('sec-' + key);
+  const done = sec.qs.filter((_,i) => answered[key+'_'+i] !== undefined).length;
+
+  let html = `
+  <div class="progress-wrap">
+    <span class="progress-label">${sec.icon} ${sec.label}</span>
+    <div class="progress-bar-outer"><div class="progress-bar-inner ${sec.barClass}" id="bar-${key}" style="width:${done/20*100}%"></div></div>
+    <span class="progress-label" id="prog-${key}">${done} / 20</span>
+  </div>
+  <div class="section-title ${sec.titleClass}">
+    <div class="section-title-bar"></div>
+    共 20 題 · 選項每次重置後重新隨機排列
+  </div>`;
+
+  sec.qs.forEach((q, qi) => {
+    const qid = key + '_' + qi;
+    const state = answered[qid];
+    const labels = ['A','B','C','D'];
+
+    const optsHtml = q.opts.map((o, i) => {
+      let cls = 'opt';
+      if (state !== undefined) {
+        if (i === q.ans) cls += ' reveal';
+        if (i === state && state !== q.ans) cls += ' wrong';
+        if (i === state && state === q.ans) cls = 'opt correct';
+      }
+      const handler = state !== undefined ? '' : `onclick="answer('${key}',${qi},${i})"`;
+      return `<div class="${cls}" ${handler}><span class="opt-key">${labels[i]}</span>${o}</div>`;
+    }).join('');
+
+    const fbHtml = state !== undefined
+      ? `<div class="feedback ${state===q.ans?'fb-ok':'fb-bad'}"><span class="fb-icon">${state===q.ans?'✓':'✗'}</span>${state===q.ans?'正確。':' 錯誤。'}${q.exp}</div>`
+      : '';
+
+    html += `
+    <div class="q-card" id="qc-${key}-${qi}">
+      <div class="q-num">Q${(qi+1).toString().padStart(2,'0')} / 20</div>
+      <div class="q-text">${q.q}</div>
+      <div class="opt-row">${optsHtml}</div>
+      ${fbHtml}
+    </div>`;
+  });
+
+  el.innerHTML = html;
+}
+
+/* ── Answer logic ─────────────────────────────────────────────────────── */
+
+function answer(key, qi, selected) {
+  const qid = key + '_' + qi;
+  if (answered[qid] !== undefined) return;
+  const q = DATA[key].qs[qi];
+  answered[qid] = selected;
+  if (selected === q.ans) correctCount++;
+
+  updateScore();
+  updateProgress(key);
+
+  const card = document.getElementById('qc-' + key + '-' + qi);
+  if (card) {
+    const labels = ['A','B','C','D'];
+    const optsHtml = q.opts.map((o, i) => {
+      let cls = 'opt';
+      if (i === q.ans) cls += ' reveal';
+      if (i === selected && selected !== q.ans) cls += ' wrong';
+      if (i === selected && selected === q.ans) cls = 'opt correct';
+      return `<div class="${cls}"><span class="opt-key">${labels[i]}</span>${o}</div>`;
+    }).join('');
+    const fbHtml = `<div class="feedback ${selected===q.ans?'fb-ok':'fb-bad'}"><span class="fb-icon">${selected===q.ans?'✓':'✗'}</span>${selected===q.ans?'正確。':' 錯誤。'}${q.exp}</div>`;
+    card.querySelector('.opt-row').innerHTML = optsHtml;
+    const existing = card.querySelector('.feedback');
+    if (existing) existing.remove();
+    card.insertAdjacentHTML('beforeend', fbHtml);
+  }
+
+  updateTabCount(key);
+  checkSectionComplete(key);
+  if (Object.keys(answered).length === TOTAL) showFinalResult();
+}
+
+/* ── Score & Progress ─────────────────────────────────────────────────── */
+
+function updateScore() {
+  const w = Object.keys(answered).length - correctCount;
+  const r = TOTAL - Object.keys(answered).length;
+  document.getElementById('sc-c').textContent = correctCount;
+  document.getElementById('sc-w').textContent = w;
+  document.getElementById('sc-r').textContent = r;
+}
+
+function updateProgress(key) {
+  const done = DATA[key].qs.filter((_,i) => answered[key+'_'+i] !== undefined).length;
+  const bar = document.getElementById('bar-'+key);
+  const lbl = document.getElementById('prog-'+key);
+  if (bar) bar.style.width = (done/20*100) + '%';
+  if (lbl) lbl.textContent = done + ' / 20';
+}
+
+function updateTabCount(key) {
+  const done = DATA[key].qs.filter((_,i) => answered[key+'_'+i] !== undefined).length;
+  const el = document.getElementById('tc-'+key);
+  if (el) el.textContent = done + '/20';
+}
+
+/* ── Section completion popup ─────────────────────────────────────────── */
+
+function checkSectionComplete(key) {
+  const done = DATA[key].qs.filter((_,i) => answered[key+'_'+i] !== undefined).length;
+  if (done < 20 || Object.keys(answered).length === TOTAL) return;
+
+  const secCorrect = DATA[key].qs.filter((q,i) => answered[key+'_'+i] === q.ans).length;
+  const secWrong   = 20 - secCorrect;
+  const pct        = Math.round(secCorrect / 20 * 100);
+  const r          = getRating(secCorrect, 20);
+  const secLabel   = DATA[key].label;
+
+  const wrongItems = DATA[key].qs.reduce((arr, q, i) => {
+    if (answered[key+'_'+i] !== q.ans) {
+      arr.push({ q: q.q, userOpt: q.opts[answered[key+'_'+i]], correctOpt: q.opts[q.ans], exp: q.exp });
+    }
+    return arr;
+  }, []);
+
+  const wrongHtml = wrongItems.length === 0
+    ? `<div class="result-perfect">✓ 20 題全部答對，完美！</div>`
+    : `<div class="result-wrong-title">本節錯誤題目（${wrongItems.length} 題）</div>` +
+      wrongItems.map(it => `
+        <div class="result-wrong-item">
+          <span class="result-wrong-tag">錯題</span>
+          <div class="result-wrong-q">${it.q}</div>
+          <div class="result-wrong-row user">✗ 你的回答：${it.userOpt}</div>
+          <div class="result-wrong-row correct">✓ 正確答案：${it.correctOpt}</div>
+          <div class="result-wrong-exp">${it.exp}</div>
+        </div>`).join('');
+
+  document.getElementById('result-modal').innerHTML = `
+    <div class="result-modal-header">
+      <div class="result-grade-row">
+        <div class="result-grade-badge" style="color:${r.color};background:${r.bg};border-color:${r.border}">${r.grade}</div>
+        <div>
+          <div class="result-title">${secLabel} — ${r.label}</div>
+          <div class="result-msg">${r.msg}</div>
+        </div>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat"><div class="result-stat-num p">${pct}%</div><div class="result-stat-label">得分率</div></div>
+      <div class="result-stat"><div class="result-stat-num c">${secCorrect}</div><div class="result-stat-label">答對</div></div>
+      <div class="result-stat"><div class="result-stat-num w">${secWrong}</div><div class="result-stat-label">答錯</div></div>
+      <div class="result-stat"><div class="result-stat-num" style="color:var(--text)">20</div><div class="result-stat-label">本節總題</div></div>
+    </div>
+    <div class="result-body">${wrongHtml}</div>
+    <div class="result-footer">
+      <button class="btn-primary" onclick="closeResult()">繼續作答其他設備</button>
+      <button class="btn-secondary" onclick="resetAll()">全部重置</button>
+    </div>`;
+  document.getElementById('result-overlay').style.display = 'flex';
+}
+
+/* ── Final result (all 60) ────────────────────────────────────────────── */
+
+function showFinalResult() {
+  saveRecord();
+  const w = Object.keys(answered).length - correctCount;
+  const pct = Math.round(correctCount / TOTAL * 100);
+  const r = getRating(correctCount, TOTAL);
+
+  const wrongItems = [];
+  KEYS.forEach(key => {
+    DATA[key].qs.forEach((q, i) => {
+      if (answered[key+'_'+i] !== q.ans) {
+        wrongItems.push({
+          section: DATA[key].label,
+          q: q.q,
+          userOpt: q.opts[answered[key+'_'+i]],
+          correctOpt: q.opts[q.ans],
+          exp: q.exp
+        });
+      }
+    });
+  });
+
+  const wrongHtml = wrongItems.length === 0
+    ? `<div class="result-perfect">🏆 60 題全部答對，完美通關！</div>`
+    : `<div class="result-wrong-title">錯誤題目彙整（共 ${wrongItems.length} 題）</div>` +
+      wrongItems.map(it => `
+        <div class="result-wrong-item">
+          <span class="result-wrong-tag">${it.section}</span>
+          <div class="result-wrong-q">${it.q}</div>
+          <div class="result-wrong-row user">✗ 你的回答：${it.userOpt}</div>
+          <div class="result-wrong-row correct">✓ 正確答案：${it.correctOpt}</div>
+          <div class="result-wrong-exp">${it.exp}</div>
+        </div>`).join('');
+
+  document.getElementById('result-modal').innerHTML = `
+    <div class="result-modal-header">
+      <div class="result-grade-row">
+        <div class="result-grade-badge" style="color:${r.color};background:${r.bg};border-color:${r.border}">${r.grade}</div>
+        <div>
+          <div class="result-title">全部完成 — ${r.label}</div>
+          <div class="result-msg">${r.msg}</div>
+        </div>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat"><div class="result-stat-num p">${pct}%</div><div class="result-stat-label">總得分率</div></div>
+      <div class="result-stat"><div class="result-stat-num c">${correctCount}</div><div class="result-stat-label">答對</div></div>
+      <div class="result-stat"><div class="result-stat-num w">${w}</div><div class="result-stat-label">答錯</div></div>
+      <div class="result-stat"><div class="result-stat-num" style="color:var(--text)">${TOTAL}</div><div class="result-stat-label">共 60 題</div></div>
+    </div>
+    <div style="padding:10px 24px 0;font-size:12px;color:var(--text3);border-top:1px solid var(--border)">
+      成績人：<strong style="color:var(--text)">${userInfo.name}</strong> · ${userInfo.title} · ${userInfo.vessel} &nbsp;｜&nbsp; 成績已自動儲存至測驗紀錄
+    </div>
+    <div class="result-body">${wrongHtml}</div>
+    <div class="result-footer">
+      <button class="btn-primary"   onclick="retakeQuiz()">重新作答（保留此人資料）</button>
+      <button class="btn-secondary" onclick="resetAll()">換人作答</button>
+    </div>`;
+  document.getElementById('result-overlay').style.display = 'flex';
+}
+
+/* ── Rating ───────────────────────────────────────────────────────────── */
+
+function getRating(correct, total) {
+  const p = correct / total;
+  if (p === 1)   return { grade:'S', label:'完美通關', color:'var(--green-text)', bg:'var(--green-bg)', border:'var(--green-border)', msg:'全部答對！對 H760 設備規格與 FMEA 概念已達到紮實的掌握程度。' };
+  if (p >= 0.9)  return { grade:'A', label:'優秀',     color:'var(--blue-text)',  bg:'var(--blue-bg)',  border:'var(--blue)',          msg:'表現優異，僅有少量疏漏。請複習錯題說明，強化關鍵操作細節的記憶。' };
+  if (p >= 0.75) return { grade:'B', label:'良好',     color:'var(--teal-text)',  bg:'var(--teal-bg)',  border:'var(--teal)',           msg:'基礎概念掌握良好。建議針對錯誤題目重新閱讀 FMEA 節點內容後再試一次。' };
+  if (p >= 0.6)  return { grade:'C', label:'尚需加強', color:'var(--amber-text)', bg:'var(--amber-bg)', border:'var(--amber-border)',   msg:'通過門檻，但錯誤率偏高。建議重點複習設備規格數值及 RPN 高風險節點。' };
+  return                { grade:'D', label:'需要重新學習', color:'var(--red-text)',  bg:'var(--red-bg)',   border:'var(--red-border)',     msg:'錯誤較多，請先閱讀 FMEA 節點說明文件後重置重新作答。' };
+}
+
+/* ── Tab & Modal ──────────────────────────────────────────────────────── */
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'rec') renderRecords();
+}
+
+function closeResult() {
+  document.getElementById('result-overlay').style.display = 'none';
+}
+
+function backdropClose(e) {
+  if (e.target === document.getElementById('result-overlay')) closeResult();
+}
+
+/* ── Reset ────────────────────────────────────────────────────────────── */
+
+function retakeQuiz() {
+  closeResult();
+  answered = {};
+  correctCount = 0;
+  initData();
+  updateScore();
+  KEYS.forEach(k => { renderSection(k); updateTabCount(k); });
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelector('.tab-btn.me').classList.add('active');
+  document.getElementById('sec-me').classList.add('active');
+}
+
+function resetAll() {
+  closeResult();
+  answered = {};
+  correctCount = 0;
+  userInfo = { name:'', title:'', vessel:'' };
+  document.getElementById('user-chip').style.display = 'none';
+  initData();
+  updateScore();
+  KEYS.forEach(k => { renderSection(k); updateTabCount(k); });
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelector('.tab-btn.me').classList.add('active');
+  document.getElementById('sec-me').classList.add('active');
+  document.getElementById('entry-overlay').style.display = 'flex';
+}
+
+/* ── Init ─────────────────────────────────────────────────────────────── */
+
+initData();
+KEYS.forEach(k => {
+  renderSection(k);
+  updateTabCount(k);
+});
+updateScore();
+</script>
+</body>
+</html>
